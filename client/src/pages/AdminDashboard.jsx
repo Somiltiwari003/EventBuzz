@@ -85,20 +85,53 @@ const AdminDashboard = () => {
 
     return (
         <div className="max-w-7xl mx-auto">
-            <div className="bg-black text-white rounded-2xl p-6 sm:p-8 mb-8 shadow-lg flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
-                <div>
-                    <h1 className="text-2xl sm:text-3xl font-extrabold mb-2">Admin Dashboard</h1>
-                    <p className="text-gray-300">Manage events and manually confirm bookings.</p>
-                </div>
-                <button
-                    onClick={() => setShowEventForm(!showEventForm)}
-                    className="w-full md:w-auto bg-white text-black font-bold py-3 px-6 rounded-lg hover:bg-gray-100 transition shadow-md"
-                >
-                    {showEventForm ? 'Cancel Creation' : '+ Create New Event'}
-                </button>
-            </div>
+            <div className="relative overflow-hidden rounded-[30px] border border-gray-200 bg-gradient-to-br from-gray-950 via-gray-900 to-gray-800 p-8 md:p-10 mb-10 shadow-2xl">
 
-            {/* Admin Stats Row */}
+    {/* Decorative background */}
+    <div className="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-white/10 blur-3xl"></div>
+    <div className="absolute bottom-0 right-0 h-64 w-64 rounded-full bg-gray-500/10 blur-3xl"></div>
+
+    <div className="relative flex flex-col lg:flex-row justify-between items-center gap-8">
+
+        <div className="text-center lg:text-left">
+
+            <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 backdrop-blur-xl px-4 py-2 text-xs uppercase tracking-[0.25em] font-semibold text-gray-200 mb-5">
+                Event Management
+            </span>
+
+            <h1 className="text-4xl lg:text-5xl font-black text-white leading-tight">
+                Admin Dashboard
+            </h1>
+
+            <p className="mt-4 max-w-xl text-lg text-gray-300 leading-8">
+                Manage events, monitor bookings, review payments and approve
+                registrations from one centralized dashboard.
+            </p>
+
+        </div>
+
+        <button
+            onClick={() => setShowEventForm(!showEventForm)}
+            className="group w-full lg:w-auto rounded-2xl bg-white px-8 py-4 font-bold text-gray-900 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:bg-gray-100 hover:shadow-2xl active:translate-y-0"
+        >
+            <span className="flex items-center justify-center gap-2">
+
+                {showEventForm ? (
+                    <>
+                        ✕ Cancel Creation
+                    </>
+                ) : (
+                    <>
+                        ＋ Create New Event
+                    </>
+                )}
+
+            </span>
+        </button>
+
+    </div>
+
+</div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                 <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
                     <div>

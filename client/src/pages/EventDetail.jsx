@@ -64,104 +64,259 @@ const EventDetail = () => {
     const isSoldOut = event.availableSeats <= 0;
 
     return (
-        <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden mt-8">
-            {event.image ? (
-                <img src={event.image} alt={event.title} className="w-full h-80 object-cover" />
-            ) : (
-                <div className="w-full h-64 bg-gray-900 flex items-center justify-center text-white/50 text-6xl font-black uppercase tracking-widest">
-                    {event.category}
-                </div>
-            )}
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
-            <div className="p-8 md:p-12">
-                <div className="flex flex-col md:flex-row justify-between items-start mb-8 gap-6">
-                    <div>
-                        <div className="inline-block bg-gray-200 text-gray-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide mb-3">
+        <div className="overflow-hidden rounded-[32px] bg-white border border-gray-200 shadow-xl">
+
+            {/* Hero Image */}
+
+            <div className="relative h-[280px] md:h-[420px] overflow-hidden">
+
+                {event.image ? (
+                    <img
+                        src={event.image}
+                        alt={event.title}
+                        className="w-full h-full object-cover transition duration-700 hover:scale-105"
+                    />
+                ) : (
+                    <div className="w-full h-full bg-gradient-to-br from-gray-900 to-gray-700 flex items-center justify-center">
+                        <span className="text-white/70 text-5xl font-black uppercase tracking-[0.3em]">
                             {event.category}
-                        </div>
-                        <h1 className="text-4xl font-extrabold text-gray-900 mb-4">{event.title}</h1>
-                        <p className="text-gray-600 text-lg leading-relaxed mb-6">{event.description}</p>
+                        </span>
+                    </div>
+                )}
+
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+
+                <div className="absolute bottom-8 left-8">
+
+                    <div className="inline-flex items-center rounded-full bg-white/15 backdrop-blur-xl border border-white/20 px-5 py-2 text-white text-xs font-semibold uppercase tracking-[0.2em] mb-5">
+                        {event.category}
                     </div>
 
-                    <div className="bg-gray-50 p-6 rounded-xl border border-gray-100 min-w-[300px] w-full md:w-auto shrink-0 shadow-sm">
-                        <h3 className="text-xl font-bold text-gray-800 mb-6">Booking Details</h3>
+                    <h1 className="text-4xl md:text-6xl font-black text-white max-w-4xl leading-tight">
+                        {event.title}
+                    </h1>
 
-                        <div className="space-y-4 mb-8">
-                            <div className="flex items-center gap-4 text-gray-600">
-                                <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-900 shrink-0">
-                                    <FaMoneyBillWave />
-                                </div>
-                                <div>
-                                    <p className="text-sm font-semibold text-gray-400 uppercase">Ticket Price</p>
-                                    <p className="font-bold text-gray-800 text-lg">{event.ticketPrice === 0 ? <span className="text-green-500">Free</span> : `₹${event.ticketPrice}`}</p>
-                                </div>
-                            </div>
-
-                            <div className="flex items-center gap-4 text-gray-600">
-                                <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-900 shrink-0">
-                                    <FaChair />
-                                </div>
-                                <div>
-                                    <p className="text-sm font-semibold text-gray-400 uppercase">Availability</p>
-                                    <p className="font-bold text-gray-800">
-                                        <span className={event.availableSeats < 10 ? 'text-orange-500' : ''}>{event.availableSeats}</span> / {event.totalSeats}
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div className="flex items-center gap-4 text-gray-600">
-                                <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-900 shrink-0">
-                                    <FaCalendarAlt />
-                                </div>
-                                <div>
-                                    <p className="text-sm font-semibold text-gray-400 uppercase">Date</p>
-                                    <p className="font-bold text-gray-800">{new Date(event.date).toLocaleDateString()}</p>
-                                </div>
-                            </div>
-
-                            <div className="flex items-center gap-4 text-gray-600">
-                                <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-900 shrink-0">
-                                    <FaMapMarkerAlt />
-                                </div>
-                                <div>
-                                    <p className="text-sm font-semibold text-gray-400 uppercase">Location</p>
-                                    <p className="font-bold text-gray-800">{event.location}</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        {showOTP && (
-                            <div className="mb-4">
-                                <label className="block text-sm font-semibold text-gray-700 mb-2">Enter OTP to Confirm</label>
-                                <input
-                                    type="text"
-                                    required
-                                    placeholder="6-digit code"
-                                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-gray-700 transition shadow-sm font-bold tracking-widest text-center text-lg"
-                                    value={otp}
-                                    onChange={(e) => setOtp(e.target.value)}
-                                    maxLength="6"
-                                />
-                            </div>
-                        )}
-
-                        <button
-                            onClick={handleBooking}
-                            disabled={isSoldOut || bookingLoading || (showOTP && !otp)}
-                            className={`w-full py-4 px-6 rounded-xl font-bold text-lg transition shadow-lg ${isSoldOut || (successMsg && !showOTP)
-                                ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                                : 'bg-gray-900 hover:bg-black text-white hover:shadow-xl hover:-translate-y-1'
-                                }`}
-                        >
-                            {bookingLoading ? 'Processing...' : (showOTP ? 'Verify OTP & Confirm' : (successMsg && !showOTP ? 'Request Sent' : (isSoldOut ? 'Sold Out' : 'Confirm Registration')))}
-                        </button>
-                        {error && <p className="text-red-500 mt-4 text-center font-medium bg-red-50 p-2 rounded">{error}</p>}
-                        {successMsg && <p className="text-green-600 mt-4 text-center font-medium bg-green-50 p-2 rounded">{successMsg}</p>}
-                    </div>
                 </div>
+
             </div>
+
+            {/* Content */}
+
+            <div className="grid lg:grid-cols-[1.5fr_430px] gap-10 p-8 md:p-12">
+
+                {/* LEFT */}
+
+                <div>
+
+                    <h2 className="text-2xl font-bold text-gray-900 mb-6">
+                        About this Event
+                    </h2>
+
+                    <p className="text-gray-600 leading-8 text-lg">
+                        {event.description}
+                    </p>
+
+                </div>
+
+                {/* RIGHT */}
+
+                <div className="lg:sticky lg:top-24 h-fit rounded-3xl border border-gray-200 bg-gradient-to-b from-white to-gray-50 p-8 shadow-xl">
+
+                    <h3 className="text-2xl font-black text-gray-900 mb-8">
+                        Booking Details
+                    </h3>
+
+                    <div className="space-y-5">
+
+                        {/* Price */}
+
+                        <div className="flex items-center gap-4 rounded-2xl bg-white border border-gray-100 p-4 shadow-sm">
+
+                            <div className="h-14 w-14 rounded-2xl bg-green-100 text-green-700 flex items-center justify-center text-xl">
+                                <FaMoneyBillWave />
+                            </div>
+
+                            <div>
+
+                                <p className="text-xs uppercase tracking-[0.18em] text-gray-400 font-semibold">
+                                    Ticket Price
+                                </p>
+
+                                <p className="text-xl font-bold text-gray-900">
+                                    {event.ticketPrice === 0 ? (
+                                        <span className="text-green-600">
+                                            FREE
+                                        </span>
+                                    ) : (
+                                        `₹${event.ticketPrice}`
+                                    )}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        {/* Seats */}
+
+                        <div className="flex items-center gap-4 rounded-2xl bg-white border border-gray-100 p-4 shadow-sm">
+
+                            <div className="h-14 w-14 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl">
+                                <FaChair />
+                            </div>
+
+                            <div className="w-full">
+
+                                <p className="text-xs uppercase tracking-[0.18em] text-gray-400 font-semibold">
+                                    Availability
+                                </p>
+
+                                <p className="text-xl font-bold">
+
+                                    <span className={event.availableSeats < 10 ? "text-orange-500" : "text-gray-900"}>
+                                        {event.availableSeats}
+                                    </span>
+
+                                    <span className="text-gray-400">
+                                        {" "}
+                                        / {event.totalSeats}
+                                    </span>
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        {/* Date */}
+
+                        <div className="flex items-center gap-4 rounded-2xl bg-white border border-gray-100 p-4 shadow-sm">
+
+                            <div className="h-14 w-14 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl">
+                                <FaCalendarAlt />
+                            </div>
+
+                            <div>
+
+                                <p className="text-xs uppercase tracking-[0.18em] text-gray-400 font-semibold">
+                                    Event Date
+                                </p>
+
+                                <p className="font-bold text-gray-900">
+                                    {new Date(event.date).toLocaleDateString()}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        {/* Location */}
+
+                        <div className="flex items-center gap-4 rounded-2xl bg-white border border-gray-100 p-4 shadow-sm">
+
+                            <div className="h-14 w-14 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center text-xl">
+                                <FaMapMarkerAlt />
+                            </div>
+
+                            <div>
+
+                                <p className="text-xs uppercase tracking-[0.18em] text-gray-400 font-semibold">
+                                    Location
+                                </p>
+
+                                <p className="font-bold text-gray-900">
+                                    {event.location}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {/* OTP */}
+
+                    {showOTP && (
+
+                        <div className="mt-8">
+
+                            <label className="block text-sm font-semibold text-gray-700 mb-3">
+                                Enter OTP
+                            </label>
+
+                            <input
+                                type="text"
+                                required
+                                placeholder="6-digit verification code"
+                                value={otp}
+                                onChange={(e) => setOtp(e.target.value)}
+                                maxLength="6"
+                                className="w-full rounded-2xl border border-gray-200 bg-white px-5 py-4 text-center text-xl tracking-[0.4em] font-bold outline-none transition focus:border-gray-900 focus:ring-4 focus:ring-gray-200"
+                            />
+
+                        </div>
+
+                    )}
+
+                    {/* Button */}
+
+                    <button
+                        onClick={handleBooking}
+                        disabled={
+                            isSoldOut ||
+                            bookingLoading ||
+                            (showOTP && !otp)
+                        }
+                        className={`mt-8 w-full rounded-2xl py-4 text-lg font-bold shadow-lg transition-all duration-300
+
+                        ${
+                            isSoldOut || (successMsg && !showOTP)
+
+                                ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+
+                                : "bg-gray-900 text-white hover:bg-black hover:-translate-y-1 hover:shadow-2xl"
+                        }`}
+                    >
+
+                        {bookingLoading
+                            ? "Processing..."
+                            : showOTP
+                            ? "Verify OTP & Confirm"
+                            : successMsg && !showOTP
+                            ? "Request Sent"
+                            : isSoldOut
+                            ? "Sold Out"
+                            : "Confirm Registration"}
+
+                    </button>
+
+                    {/* Messages */}
+
+                    {error && (
+
+                        <div className="mt-5 rounded-2xl bg-red-50 border border-red-200 p-4 text-center text-red-600 font-medium">
+                            {error}
+                        </div>
+
+                    )}
+
+                    {successMsg && (
+
+                        <div className="mt-5 rounded-2xl bg-green-50 border border-green-200 p-4 text-center text-green-700 font-medium">
+                            {successMsg}
+                        </div>
+
+                    )}
+
+                </div>
+
+            </div>
+
         </div>
-    );
+
+    </div>
+);
 };
 
 export default EventDetail;

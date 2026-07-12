@@ -45,7 +45,7 @@ const UserDashboard = () => {
     return (
         <div className="max-w-6xl mx-auto">
             <div className="bg-white rounded-2xl shadow-sm p-6 sm:p-8 mb-8 border border-gray-100 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4 sm:gap-6">
-                <div className="w-20 h-20 bg-gray-200 text-gray-900 rounded-full flex items-center justify-center text-3xl font-bold uppercase tracking-widest shrink-0">
+                <div className="w-24 h-24 rounded-full bg-white text-black font-black text-4xl flex items-center justify-center shadow-xl border-4 border-white">
                     {user?.name.charAt(0)}
                 </div>
                 <div className="flex flex-col items-center sm:items-start">
@@ -57,9 +57,14 @@ const UserDashboard = () => {
             </div>
 
             <div className="flex items-center justify-between mb-6">
-                <h2 className="text-xl sm:text-2xl font-bold text-gray-800 flex items-center gap-2 sm:gap-3">
-                    <FaTicketAlt className="text-gray-700" /> My Bookings requests
-                </h2>
+                <h2 className="text-3xl font-black flex items-center gap-3">
+<FaTicketAlt />
+My Tickets
+</h2>
+
+<p className="text-gray-500 mt-2">
+Track all your bookings in one place.
+</p>
             </div>
 
             {bookings.length === 0 ? (

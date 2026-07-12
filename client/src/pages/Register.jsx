@@ -36,6 +36,9 @@ const Register = () => {
 
     return (
         <div className="max-w-md mx-auto mt-16 bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+            <div className="absolute top-0 left-0 w-72 h-72 bg-gray-300 rounded-full blur-3xl opacity-25"></div>
+
+<div className="absolute bottom-0 right-0 w-80 h-80 bg-gray-400 rounded-full blur-3xl opacity-20"></div>
             <div className="text-center mb-8">
                 <h2 className="text-3xl font-extrabold text-gray-900 mb-2">Create an Account</h2>
                 <p className="text-gray-500">Join EventBuzz today</p>
